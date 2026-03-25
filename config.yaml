@@ -1,0 +1,88 @@
+# ============================================================
+# Netflix Data Labeling Lab — Project Configuration
+# Author: Anshuman Singh
+# ============================================================
+
+project:
+  name: "Netflix Data Labeling Lab"
+  version: "2.0.0"
+  description: "End-to-end weak supervision, data augmentation, and model development pipeline"
+
+# --- Data Paths (relative to project root) ---
+data:
+  raw_path: "data/netflix_titles.csv"
+  labeled_path: "data/netflix_labeled_family.csv"
+  augmented_path: "data/netflix_augmented.csv"
+  compact_path: "data/netflix_family_labels_min.csv"
+
+# --- Model Configuration ---
+model:
+  output_dir: "outputs"
+  figures_dir: "outputs/figures"
+  model_path: "outputs/best_model.pkl"
+  predictions_path: "outputs/predictions_test.csv"
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+# --- Labeling Configuration ---
+labeling:
+  task_name: "is_family_friendly"
+  family_label: 1
+  not_family_label: 0
+  abstain_label: -1
+  family_ratings:
+    - "G"
+    - "PG"
+    - "TV-Y"
+    - "TV-Y7"
+    - "TV-G"
+    - "TV-PG"
+  adult_ratings:
+    - "R"
+    - "NC-17"
+    - "TV-MA"
+  family_genres:
+    - "Children"
+    - "Kids"
+    - "Family"
+    - "Faith"
+    - "Classic"
+  adult_genres:
+    - "Horror"
+    - "Thriller"
+    - "Crime"
+    - "Stand-Up"
+
+# --- Augmentation Configuration ---
+augmentation:
+  target_ratio: 1.0          # target minority:majority ratio
+  augmentations_per_sample: 2
+  synonym_prob: 0.3
+  swap_prob: 0.2
+  delete_prob: 0.1
+  random_seed: 42
+
+# --- Feature Engineering ---
+features:
+  tfidf_max_features: 60000
+  tfidf_ngram_range: [1, 2]
+  top_n_genres: 20
+  text_columns:
+    - "title"
+    - "description"
+  numeric_columns:
+    - "duration_num"
+    - "release_year"
+    - "n_cast"
+    - "n_genres"
+  categorical_columns:
+    - "type"
+    - "rating"
+    - "duration_unit"
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  log_file: "outputs/pipeline.log"
